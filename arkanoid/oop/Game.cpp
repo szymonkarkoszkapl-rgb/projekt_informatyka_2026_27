@@ -1,8 +1,8 @@
 #include "Game.h"
 #include <iostream>
 
-const float WIDTH = 640.f;
-const float HEIGHT = 480.f;
+const float WIDTH = 800.f;
+const float HEIGHT = 600.f;
 
 const std::array<sf::Color, 4> Stone::m_colorLUT = {
     sf::Color::Transparent,
@@ -12,13 +12,11 @@ const std::array<sf::Color, 4> Stone::m_colorLUT = {
 };
 
 Game::Game()
-    : m_window(sf::VideoMode({ (unsigned)WIDTH, (unsigned)HEIGHT }), "Arkanoid test"),
-    m_paletka(320.f, 440.f, 100.f, 20.f, 8.f),
-    m_pilka(320.f, 300.f, 4.f, 3.f, 8.f),
-    m_klatka(0)
+    : m_paletka(400.f, 560.f, 100.f, 20.f, 8.f),
+    m_pilka(400.f, 350.f, 4.f, 3.f, 8.f),
+    m_klatka(0),
+    m_koniecGry(false)
 {
-    m_window.setFramerateLimit(60);
-
     const int ILOSC_KOLUMN = 6;
     const int ILOSC_WIERSZY = 7;
     const float ROZMIAR_BLOKU_Y = 25.f;
@@ -33,27 +31,6 @@ Game::Game()
             int L = (y < 1) ? 3 : (y < 3) ? 2 : 1;
             m_bloki.emplace_back(sf::Vector2f(posX, posY), sf::Vector2f(ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y), L);
         }
-    }
-}
-
-void Game::run()
-{
-    while (m_window.isOpen())
-    {
-        processEvents();
-        sf::Time dt = m_deltaClock.restart();
-        update(dt);
-        if (m_window.isOpen())
-            render();
-    }
-}
-
-void Game::processEvents()
-{
-    while (const std::optional event = m_window.pollEvent())
-    {
-        if (event->is<sf::Event::Closed>())
-            m_window.close();
     }
 }
 
@@ -100,7 +77,7 @@ void Game::update(sf::Time dt)
 
     if (m_pilka.getY() - m_pilka.getRadius() > HEIGHT) {
         std::cout << "MISS! KONIEC GRY\n";
-        m_window.close();
+        m_koniecGry = true;
         return;
     }
 
@@ -110,12 +87,10 @@ void Game::update(sf::Time dt)
         << " vx=" << m_pilka.getVx() << " vy=" << m_pilka.getVy() << std::endl;
 }
 
-void Game::render()
+void Game::render(sf::RenderTarget& target)
 {
-    m_window.clear(sf::Color(20, 20, 30));
     for (auto& blok : m_bloki)
-        blok.draw(m_window);
-    m_paletka.draw(m_window);
-    m_pilka.draw(m_window);
-    m_window.display();
+        blok.draw(target);
+    m_paletka.draw(target);
+    m_pilka.draw(target);
 }

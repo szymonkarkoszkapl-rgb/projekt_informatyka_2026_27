@@ -7,18 +7,15 @@
 
 class Game {
 private:
-    sf::RenderWindow m_window;
-    sf::Clock m_deltaClock;
     Paletka m_paletka;
     Pilka m_pilka;
     std::vector<Stone> m_bloki;
     int m_klatka;
-
-    void processEvents();
-    void update(sf::Time dt);
-    void render();
+    bool m_koniecGry;
 
 public:
     Game();
-    void run();
+    void update(sf::Time dt);
+    void render(sf::RenderTarget& target);
+    bool isGameOver() const { return m_koniecGry; }
 };
