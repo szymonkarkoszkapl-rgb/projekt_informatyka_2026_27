@@ -1,7 +1,16 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
+#include <vector>
 #include "Paletka.h"
 #include "Pilka.h"
+#include "Stone.h"
+
+const std::array<sf::Color, 4> Stone::m_colorLUT = {
+    sf::Color::Transparent,
+    sf::Color::Red,
+    sf::Color::Yellow,
+    sf::Color::Blue
+};
 
 int main()
 {
@@ -14,6 +23,24 @@ int main()
     Pilka pilka(320.f, 200.f, 4.f, 3.f, 8.f);
 
     int klatka = 0;
+
+    std::vector<Stone> bloki;
+
+    const int ILOSC_KOLUMN = 6;
+    const int ILOSC_WIERSZY = 7;
+    const float ROZMIAR_BLOKU_Y = 25.F;
+    const float ROZMIAR_BLOKU_X = (WIDTH - (ILOSC_KOLUMN - 1) * 2.f) / ILOSC_KOLUMN;
+
+    for (int y = 0; y < ILOSC_WIERSZY; y++)
+    {
+        for (int x = 0; x < ILOSC_KOLUMN; x++)
+        {
+            float posX = x * (ROZMIAR_BLOKU_X + 2.f);
+            float posY = y * (ROZMIAR_BLOKU_Y + 2.f) + 50.f;
+            int L = (y < 1) ? 3 : (y < 3) ? 2 : 1;
+            bloki.emplace_back(sf::Vector2f(posX, posY), sf::Vector2f(ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y), L);
+        }
+    }
 
     while (window.isOpen())
     {
@@ -46,6 +73,8 @@ int main()
             << " vx=" << pilka.getVx() << " vy=" << pilka.getVy() << std::endl;
 
         window.clear(sf::Color(20, 20, 30));
+        for (auto& blok : bloki)
+            blok.draw(window);
         pal.draw(window);
         pilka.draw(window);
         window.display();
