@@ -33,10 +33,8 @@ public:
 		if (m_punktyZycia >= 0 && m_punktyZycia < (int)m_colorLUT.size())
 			this->setFillColor(m_colorLUT[m_punktyZycia]);
 	}
-	bool isDestroyed()
-		const {
-		return m_jestZniszczony;
-	}
+	bool isDestroyed() const { return m_jestZniszczony; }
+	int getHP() const { return m_punktyZycia; }
 
 	void draw(sf::RenderTarget& target) const
 	{

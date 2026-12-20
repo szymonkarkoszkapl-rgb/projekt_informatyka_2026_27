@@ -38,9 +38,21 @@ int main()
                     }
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 1)
                     {
-                        std::cout << "Najlepsze wyniki...\n";
+                        if (game.wczytajGre("zapis.txt"))
+                        {
+                            std::cout << "Gra wczytana!\n";
+                            currentState = StanGry::Playing;
+                        }
+                        else
+                        {
+                            std::cout << "Brak zapisu lub blad odczytu pliku zapis.txt\n";
+                        }
                     }
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 2)
+                    {
+                        std::cout << "Najlepsze wyniki...\n";
+                    }
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 3)
                     {
                         window.close();
                     }
@@ -49,6 +61,14 @@ int main()
                 {
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Escape)
                         currentState = StanGry::Menu;
+
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::F5)
+                    {
+                        if (game.zapiszGre("zapis.txt"))
+                            std::cout << "Gra zapisana!\n";
+                        else
+                            std::cout << "Blad zapisu!\n";
+                    }
                 }
             }
         }

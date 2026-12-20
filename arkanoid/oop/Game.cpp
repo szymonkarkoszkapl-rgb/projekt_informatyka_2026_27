@@ -1,8 +1,14 @@
 #include "Game.h"
+#include "GameState.h"
 #include <iostream>
 
 const float WIDTH = 800.f;
 const float HEIGHT = 600.f;
+
+const int ILOSC_KOLUMN = 6;
+const int ILOSC_WIERSZY = 7;
+const float ROZMIAR_BLOKU_Y = 25.f;
+const float ROZMIAR_BLOKU_X = (WIDTH - (ILOSC_KOLUMN - 1) * 2.f) / ILOSC_KOLUMN;
 
 const std::array<sf::Color, 4> Stone::m_colorLUT = {
     sf::Color::Transparent,
@@ -17,11 +23,6 @@ Game::Game()
     m_klatka(0),
     m_koniecGry(false)
 {
-    const int ILOSC_KOLUMN = 6;
-    const int ILOSC_WIERSZY = 7;
-    const float ROZMIAR_BLOKU_Y = 25.f;
-    const float ROZMIAR_BLOKU_X = (WIDTH - (ILOSC_KOLUMN - 1) * 2.f) / ILOSC_KOLUMN;
-
     for (int y = 0; y < ILOSC_WIERSZY; y++)
     {
         for (int x = 0; x < ILOSC_KOLUMN; x++)
@@ -93,4 +94,23 @@ void Game::render(sf::RenderTarget& target)
         blok.draw(target);
     m_paletka.draw(target);
     m_pilka.draw(target);
+}
+
+bool Game::zapiszGre(const std::string& nazwaPliku)
+{
+    GameState stan;
+    stan.capture(m_paletka, m_pilka, m_bloki);
+    return stan.saveToFile(nazwaPliku);
+}
+
+bool Game::wczytajGre(const std::string& nazwaPliku)
+{
+    GameState stan;
+    if (!stan.loadFromFile(nazwaPliku))
+        return false;
+
+    stan.apply(m_paletka, m_pilka, m_bloki, sf::Vector2f(ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y));
+    m_klatka = 0;
+    m_koniecGry = false;
+    return true;
 }

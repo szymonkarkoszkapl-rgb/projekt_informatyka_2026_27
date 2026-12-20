@@ -30,6 +30,14 @@ public:
         shape.setPosition({ x, y });
     }
 
+    void reset(sf::Vector2f pozycja, sf::Vector2f predkosc) {
+        x = pozycja.x;
+        y = pozycja.y;
+        vx = predkosc.x;
+        vy = predkosc.y;
+        shape.setPosition({ x, y });
+    }
+
     void bounceX() { vx = -vx; }
     void bounceY() { vy = -vy; }
 
