@@ -20,7 +20,7 @@ int main()
     window.setFramerateLimit(60);
 
     Paletka pal(320.f, 440.f, 100.f, 20.f, 8.f);
-    Pilka pilka(320.f, 200.f, 4.f, 3.f, 8.f);
+    Pilka pilka(320.f, 300.f, 4.f, 3.f, 8.f);
 
     int klatka = 0;
 
@@ -60,6 +60,33 @@ int main()
         pilka.collideWalls(WIDTH, HEIGHT);
         if (pilka.collidePaddle(pal))
             std::cout << "HIT PADDLE\n";
+        for (int i = 0; i < (int)bloki.size(); i++)
+        {
+            float bx = bloki[i].getPosition().x;
+            float by = bloki[i].getPosition().y;
+            float bw = bloki[i].getSize().x;
+            float bh = bloki[i].getSize().y;
+            float px = pilka.getX();
+            float py = pilka.getY();
+            float r = pilka.getRadius();
+
+            if (px + r > bx && px - r < bx + bw && py + r > by && py - r < by + bh)
+            {
+                pilka.bounceY();
+                bloki[i].trafienie();
+                std::cout << "TRAFIONY BLOK\n";
+                break;
+            }
+        }
+
+        for (int i = 0; i < (int)bloki.size(); i++)
+        {
+            if (bloki[i].isDestroyed())
+            {
+                bloki.erase(bloki.begin() + i);
+                i--;
+            }
+        }
 
         if (pilka.getY() - pilka.getRadius() > HEIGHT) {
             std::cout << "MISS! KONIEC GRY\n";
