@@ -1,7 +1,9 @@
-# projekt informatyka1
+Akranoid-projekt informatyka
 
-Autor: Szymon Karkoszka
-Laboratorium informatyki 2026/27
+Autor:Szymon Karkoszka s208922
 
-zmiana
-
+Sterowanie:
+- A/D lub strzalki - ruch paletki
+- strzalki gora/dol + Enter - menu
+- F5 - zapis gry
+- Esc - powrot do menu
